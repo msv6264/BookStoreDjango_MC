@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<h2>📈 Sales Analytics</h2>
+
+<div class="analytics-box">
+    <div class="stat">
+        <h2>{{ total_sales }}</h2>
+        <p>Total orders</p>
+    </div>
+    <div class="stat">
+        <h2>{{ total_revenue }}</h2>
+        <p>Total revenue</p>
+    </div>
+
+    <h3>Top Selling books</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Quantity sold</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for book in top_books %}
+                <tr>
+                    <td> {{ book.book__title }} </td>
+                    <td> {{ book.total_qty }} </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endblock %}
+</div>
